@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>RETRO TV 80s</title>
+
+<style>   
+body{
+    margin:0;
+    font-family:Arial;
+    background:#000;
+    color:#fff;
+}
+
+header{
+    background:linear-gradient(90deg,#ff00cc,#3333ff);
+    padding:15px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    font-size:24px;
+    font-weight:bold;
+    text-decoration:none;
+    color:#fff;
+}
+
+.logo img{
+    height:60px;
+}
+
+nav{
+    display:flex;
+}
+
+nav a{
+    color:#fff;
+    text-decoration:none;
+    margin:0 10px;
+    font-weight:bold;
+}
+
+/* BOTÓN MENÚ */
+.menu-toggle{
+    display:none;
+    font-size:28px;
+    cursor:pointer;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px){
+
+    .menu-toggle{
+        display:block;
+    }
+
+    nav{
+        width:100%;
+        display:none;
+        flex-direction:column;
+        margin-top:10px;
+        background:#111;
+        border-radius:10px;
+        padding:10px;
+    }
+
+    nav a{
+        margin:10px 0;
+        padding:10px;
+        border-bottom:1px solid #333;
+    }
+
+    nav.active{
+        display:flex;
+    }
+
+    .logo{
+        font-size:18px;
+    }
+
+    .logo img{
+        height:40px;
+    }
+}
+
+/* SLIDER */
+.slider{
+    width:100%;
+    height:72vh;
+    position:relative;
+    overflow:hidden;
+}
+
+.slide{
+    position:absolute;
+    width:100%;
+    height:100%;
+    top:0;
+    left:100%;
+    transition:all 0.7s ease-in-out;
+}
+
+.slide.active{
+    left:0;
+}
+
+.slide.prev{
+    left:-100%;
+}
+
+.slide video{
+    width:100%;
+    height:110%;
+    object-fit:cover;
+    transform:translateY(5%);
+}
+
+/* LOGO */
+.play-logo{
+    position:absolute;
+    bottom:30px;
+    left:30px;
+}
+
+.play-logo img{
+    width:60px;
+    border-radius:5px;
+    box-shadow:0 0 10px #ff00cc;
+}
+
+/* BOTÓN APP */
+.app-box{
+    text-align:center;
+    margin:20px;
+}
+
+.app-box a{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding:15px 25px;
+    background:#ff00cc;
+    color:#fff;
+    font-size:18px;
+    text-decoration:none;
+    border-radius:10px;
+    box-shadow:0 0 15px #ff00cc;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.app-box a:hover{
+    background:#00ffff;
+    box-shadow:0 0 20px #00ffff;
+}
+
+.app-box img{
+    width:30px;
+}
+
+/* SECCIÓN */
+.section{
+    padding:20px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:15px;
+}
+
+.card{
+    background:#111;
+    padding:10px;
+    border-radius:10px;
+    box-shadow:0 0 10px #ff00cc;
+}
+
+video, iframe{
+    width:100%;
+    height:200px;
+    border:none;
+    border-radius:8px;
+}
+
+footer{
+    background:#111;
+    text-align:center;
+    padding:20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="#" class="logo">
+        <img src="https://i.postimg.cc/MpDP7ck7/e93c6cdb1ad95aaed45c286435cd75ef.png">
+        Plataforma Multimedia Canal K-16
+    </a>
+
+    <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+
+    <nav id="menu">
+        <a href="https://canalk16limavida.wixsite.com/my-site">Plataforma Multimedia K-16</a>
+        <a href="file:///C:/Users/marce/Desktop/marcelo%20Platafoma%20MULTMEDIA/SALA%20DE%20CINE%20ONLINE%20K-16.HTML">Películas</a>
+        <a href="https://radio-k-16.es.tl/">Radio K 16</a>
+        <a href="file:///C:/Users/marce/Desktop/marcelo%20Platafoma%20MULTMEDIA/canak16%20hd.htmll.html">TV en Vivo</a>
+    </nav>
+</header>
+
+<!-- SLIDER -->
+<div class="slider">
+
+    <div class="slide active">
+        <video muted playsinline>
+            <source src="https://www.solobailalo.cl/wp-content/uploads/2021/10/Video-Solo-Bailalo2.mp4" type="video/mp4">
+        </video>
+        <div class="play-logo">
+            <img src="https://i.postimg.cc/MpDP7ck7/e93c6cdb1ad95aaed45c286435cd75ef.png">
+        </div>
+    </div>
+
+    <div class="slide">
+        <video muted playsinline>
+            <source src="https://videotourl.com/videos/1775526318108-7138fd50-35bb-4254-ae31-7e5294d66ca8.mp4" type="video/mp4">
+        </video>
+        <div class="play-logo">
+            <img src="https://i.postimg.cc/MpDP7ck7/e93c6cdb1ad95aaed45c286435cd75ef.png">
+        </div>
+    </div>
+
+    <div class="slide">
+        <video muted playsinline>
+            <source src="https://videotourl.com/videos/1775527624018-395a30b7-d371-4da5-a8c1-484a4b136a4c.mp4" type="video/mp4">
+        </video>
+        <div class="play-logo">
+            <img src="https://i.postimg.cc/MpDP7ck7/e93c6cdb1ad95aaed45c286435cd75ef.png">
+        </div>
+    </div>
+
+</div>
+
+<div class="app-box">
+    <a href="https://www.appcreator24.com/app3658156-oak8rj" target="_blank">
+        <img src="https://i.postimg.cc/MpDP7ck7/e93c6cdb1ad95aaed45c286435cd75ef.png">
+        VER APP OFICIAL CANAL K-16
+    </a>
+</div>
+
+<div class="section">
+    <h2>🎬 Videos Retro</h2>
+
+    <div class="grid">
+
+        <div class="card">
+            <iframe src="https://ok.ru/videoembed/8063839570546?nochat=1" allowfullscreen></iframe>
+            <p>VIDEO Canal K 16</p>
+        </div>
+
+        <div class="card">
+            <iframe src="https://ok.ru/videoembed/10217262418546?nochat=1" allowfullscreen></iframe>
+            <p>VIDEO Canal K 16</p>
+        </div>
+
+        <div class="card">
+            <iframe src="https://ok.ru/videoembed/8223566924402?nochat=1" allowfullscreen></iframe>
+            <p>VIDEO Canal K 16</p>
+        </div>
+
+    </div>
+</div>
+
+<footer>
+    © 2026 RETRO TV 80s
+</footer>
+
+<script>
+let slides = document.querySelectorAll(".slide");
+let index = 0;
+
+let videos = document.querySelectorAll(".slide video");
+videos[0].play();
+
+function nextVideo(){
+    videos[index].pause();
+    videos[index].currentTime = 0;
+
+    slides[index].classList.remove("active");
+    slides[index].classList.add("prev");
+
+    index = (index + 1) % slides.length;
+
+    slides[index].classList.add("active");
+
+    videos[index].play();
+
+    setTimeout(()=>{
+        slides.forEach(s=>s.classList.remove("prev"));
+    },700);
+}
+
+videos.forEach(video=>{
+    video.addEventListener("ended", nextVideo);
+});
+
+/* MENÚ */
+function toggleMenu(){
+    document.getElementById("menu").classList.toggle("active");
+}
+</script>
+
+</body>
+</html>
